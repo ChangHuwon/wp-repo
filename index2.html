@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GROVESOFT — AI-Tech IT 컨설턴시</title>
+  <meta name="description" content="AI와 데이터 인텔리전스를 통해 비즈니스를 혁신하는 토탈 IT 솔루션 컨설턴시 그로브소프트">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      /* ─ 히어로 전용 (다크) ─ */
+      --hbg:  #050508;
+      --hbg2: rgba(5,5,8,0.6);
+      /* ─ 섹션 공통 (라이트) ─ */
+      --bg:   #F7F8FA;
+      --bg2:  #FFFFFF;
+      --bg3:  #EDEEF2;
+      /* ─ 텍스트 (라이트) ─ */
+      --t:    #0D0D0D;
+      --t2:   rgba(13,13,13,0.60);
+      --t3:   rgba(13,13,13,0.36);
+      /* ─ 텍스트 (다크/히어로) ─ */
+      --ht:   #FFFFFF;
+      --ht2:  rgba(255,255,255,0.64);
+      --ht3:  rgba(255,255,255,0.36);
+      /* ─ 포인트 컬러: 그린 ─ */
+      --a:    #18B566;
+      --a2:   #3DCF88;
+      --ag:   rgba(24,181,102,0.22);
+      /* ─ 보더 (라이트) ─ */
+      --bd:   rgba(13,13,13,0.10);
+      --bd2:  rgba(13,13,13,0.05);
+      /* ─ 공통 ─ */
+      --font: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max:  1440px;
+      --px:   clamp(24px, 5vw, 80px);
+      --hh:   64px;
+      --ease: cubic-bezier(0.25, 1, 0.5, 1);
+      --expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--hbg);
+      color: var(--t);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden; height: 100vh; cursor: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: none; border: none; background: none; color: inherit; }
+
+    /* ─── PRELOADER ──────────────────────────────── */
+    #pre {
+      position: fixed; inset: 0; z-index: 9000;
+      background: var(--hbg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 28px;
+      transition: transform 0.85s cubic-bezier(0.83, 0, 0.17, 1);
+    }
+    #pre.done { transform: translateY(-100%); pointer-events: none; }
+    .pre-logo { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; letter-spacing: -0.03em; color: var(--ht); }
+    .pre-logo em { color: var(--a); font-style: normal; }
+    .pre-bar { width: 140px; height: 1px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+    .pre-fill { position: absolute; inset: 0 auto 0 0; background: var(--a); width: 0%; }
+    .pre-pct { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ht3); }
+
+    /* ─── CURSOR ─────────────────────────────────── */
+    #cd {
+      position: fixed; width: 8px; height: 8px;
+      background: white; border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      mix-blend-mode: difference;
+    }
+    #cr {
+      position: fixed; width: 32px; height: 32px;
+      border: 1.5px solid rgba(255,255,255,0.7); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .35s var(--ease), height .35s var(--ease), opacity .2s;
+      mix-blend-mode: difference;
+    }
+    body.chv #cr { width: 58px; height: 58px; }
+    body.chv #cd { opacity: 0; }
+
+    /* ─── HEADER ─────────────────────────────────── */
+    #hdr {
+      position: fixed; inset: 0 0 auto; z-index: 500;
+      height: var(--hh); display: flex; align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: background .4s, border-color .4s;
+    }
+    #hdr.on {
+      background: rgba(5,5,8,0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      border-bottom-color: rgba(255,255,255,0.06);
+    }
+    .hd { max-width: var(--max); margin: 0 auto; padding: 0 var(--px); width: 100%; display: flex; align-items: center; gap: 36px; }
+    .hd-logo { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; flex-shrink: 0; color: var(--ht); }
+    .hd-logo em { color: var(--a); font-style: normal; }
+    .hd-nav { list-style: none; display: flex; gap: 24px; flex: 1; }
+    .hd-nav a { font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ht2); transition: color .2s; }
+    .hd-nav a:hover { color: var(--ht); }
+    .hd-r { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+    .hd-lang { font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; color: var(--ht3); transition: color .2s; cursor: none; }
+    .hd-lang:hover { color: var(--ht2); }
+    .hd-cta { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; padding: 8px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); color: var(--ht); cursor: none; transition: background .2s, border-color .2s; }
+    .hd-cta:hover { background: var(--a); border-color: var(--a); }
+
+    /* ─── SNAP ───────────────────────────────────── */
+    #snap { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; -ms-overflow-style: none; scrollbar-width: none; }
+    #snap::-webkit-scrollbar { display: none; }
+    .s { height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow: hidden; }
+
+    /* ─── INDICATOR ──────────────────────────────── */
+    #ind {
+      position: fixed; right: clamp(16px,2.5vw,32px); bottom: 32px; z-index: 400;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      background: rgba(5,5,8,0.72); backdrop-filter: blur(12px);
+      padding: 14px 10px; border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .ib { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: rgba(255,255,255,0.4); transition: color .2s; cursor: none; }
+    .ib:hover { color: #fff; }
+    .in-num { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; color: rgba(255,255,255,0.36); text-align: center; }
+    .in-num b { display: block; font-size: 15px; font-weight: 700; color: #fff; }
+    .in-bar { width: 1px; height: 24px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+    .in-bar::after { content: ''; position: absolute; inset: 0; background: var(--a); animation: ibA 2.2s ease-in-out infinite; }
+    @keyframes ibA { 0% { transform: translateY(-100%); } 50% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+
+    /* ─── FLOATING CTA ───────────────────────────── */
+    #fcta { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 400; display: flex; gap: 8px; opacity: 0; transition: opacity .5s; pointer-events: none; }
+    #fcta.on { opacity: 1; pointer-events: auto; }
+    .fa { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 10px 22px; border-radius: 999px; cursor: none; white-space: nowrap; transition: transform .2s, box-shadow .2s; }
+    .fa:hover { transform: translateY(-2px); }
+    .fa-p { background: var(--a); color: #fff; }
+    .fa-p:hover { box-shadow: 0 8px 24px var(--ag); }
+    .fa-s { background: rgba(5,5,8,0.75); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(10px); }
+    .fa-s:hover { background: rgba(5,5,8,0.9); }
+
+    /* ═══════════════════════════════════════════════
+       S01 HERO — ELUO CNC + 동영상 배경 + 파티클
+    ═══════════════════════════════════════════════ */
+    #s01 { background: var(--hbg); }
+
+    /* 동영상 배경 (실제 파일: video/hero.mp4 또는 video/hero.webm 교체) */
+    .h-vid {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.22; mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    /* 동영상 없을 때 CSS 폴백 — 천천히 흐르는 그라디언트 */
+    .h-vid-fallback {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 70% at 65% 45%, rgba(24,181,102,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 50% at 25% 70%, rgba(24,181,102,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 40% at 85% 85%, rgba(10,220,120,0.03) 0%, transparent 50%);
+      animation: bgDrift 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgDrift {
+      from { transform: scale(1) translateX(0); }
+      to   { transform: scale(1.06) translateX(12px); }
+    }
+    /* 파티클 캔버스 */
+    #hcanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    /* 포인터 글로우 */
+    #hptr {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(24,181,102,0.09) 0%, transparent 68%);
+      transform: translate(-50%,-50%); pointer-events: none;
+      transition: left .5s var(--ease), top .5s var(--ease);
+      will-change: left, top;
+    }
+    /* AI ORB (ELUO CNC 스타일, 그린) */
+    .h-orb {
+      position: absolute;
+      right: clamp(60px, 12vw, 180px); top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none; z-index: 1;
+      opacity: 0;
+    }
+    .h-orb.in { animation: fin .9s var(--expo) 1.5s forwards; }
+    .h-orb-core {
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%,
+        rgba(80,230,160,0.92) 0%,
+        rgba(24,181,102,0.65) 28%,
+        rgba(18,140,80,0.22) 58%,
+        transparent 76%);
+      box-shadow:
+        0 0 60px rgba(24,181,102,0.55),
+        0 0 120px rgba(24,181,102,0.28),
+        0 0 200px rgba(18,140,80,0.14);
+      animation: orbp 4.5s ease-in-out infinite;
+    }
+    .h-orb-r { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .h-orb-r1 { width: 270px; height: 270px; border: 1px solid rgba(24,181,102,0.22); animation: orbr 7s ease-in-out infinite; }
+    .h-orb-r2 { width: 360px; height: 360px; border: 1px solid rgba(24,181,102,0.12); animation: orbr 12s ease-in-out infinite reverse; }
+    .h-orb-r3 { width: 460px; height: 460px; border: 1px solid rgba(24,181,102,0.06); animation: orbr 17s ease-in-out infinite; }
+    @keyframes orbp {
+      0%,100% { box-shadow: 0 0 60px rgba(24,181,102,.55), 0 0 120px rgba(24,181,102,.28), 0 0 200px rgba(18,140,80,.14); transform: scale(1); }
+      50%     { box-shadow: 0 0 90px rgba(24,181,102,.75), 0 0 180px rgba(24,181,102,.38), 0 0 280px rgba(18,140,80,.2); transform: scale(1.07); }
+    }
+    @keyframes orbr {
+      0%,100% { opacity:.7; transform:translate(-50%,-50%) scale(1); }
+      50%     { opacity:1;  transform:translate(-50%,-50%) scale(1.05); }
+    }
+
+    /* 히어로 텍스트 */
+    .h-in {
+      position: relative; z-index: 2;
+      height: 100%; max-width: var(--max); margin: 0 auto;
+      padding: 0 var(--px);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: clamp(72px, 10vh, 128px);
+      padding-top: var(--hh);
+    }
+    .h-eye { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ht3); margin-bottom: 22px; opacity: 0; }
+    .h-eye.in { animation: fup .7s var(--expo) forwards; }
+    .h-h1 { font-size: clamp(60px, 9vw, 126px); font-weight: 600; line-height: 0.95; letter-spacing: -0.025em; margin-bottom: 44px; color: var(--ht); }
+    .wr { display: block; overflow: hidden; }
+    .wr span { display: block; transform: translateY(112%); opacity: 0; }
+    .wr.in span { animation: wup .9s var(--expo) forwards; }
+    .h-ft { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; opacity: 0; }
+    .h-ft.in { animation: fup .7s var(--expo) .15s forwards; }
+    .h-sub { font-size: clamp(14px, 1.3vw, 17px); line-height: 1.65; color: var(--ht2); max-width: 440px; }
+    .h-scl { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+    .scl-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--ht3), var(--a)); animation: scla 2s ease-in-out infinite; }
+    @keyframes scla { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+    .scl-lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ht3); writing-mode: vertical-rl; }
+
+    /* ═══════════════════════════════════════════════
+       S02 ~ S08 — LIGHT THEME
+    ═══════════════════════════════════════════════ */
+    #s02 { background: var(--bg); }
+    #s03 { background: var(--bg2); }
+    #s04 { background: var(--bg); }
+    #s05 { background: var(--bg2); }
+    #s06 { background: var(--bg3); }
+    #s07 { background: var(--bg); }
+    #s08 { background: var(--bg2); display: flex; flex-direction: column; }
+
+    /* ─── S02 ABOUT / STATS ──────────────────────── */
+    .s02-g {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      height: 100%; max-width: var(--max); margin: 0 auto;
+      padding: calc(var(--hh) + 40px) var(--px) 80px;
+    }
+    .eye { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--a); margin-bottom: 18px; }
+    .sttl { font-size: clamp(28px, 2.8vw, 44px); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px; color: var(--t); }
+    .sbdy { font-size: 16px; line-height: 1.7; color: var(--t2); max-width: 420px; margin-bottom: 28px; }
+    .sl { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--t); display: inline-flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--bd); padding-bottom: 3px; transition: gap .2s, border-color .2s; cursor: none; }
+    .sl:hover { gap: 12px; border-color: var(--a); color: var(--a); }
+    .sl::after { content: '→'; }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .stat {
+      padding: 36px 28px; background: var(--bg2);
+      border: 1px solid var(--bd2);
+      box-shadow: 0 1px 4px rgba(13,13,13,0.04);
+    }
+    .stat:nth-child(1) { border-radius: 12px 0 0 0; }
+    .stat:nth-child(2) { border-radius: 0 12px 0 0; }
+    .stat:nth-child(3) { border-radius: 0 0 0 12px; }
+    .stat:nth-child(4) { border-radius: 0 0 12px 0; }
+    .stat:hover { background: #F0FFF7; border-color: rgba(24,181,102,0.2); }
+    .sn { font-size: clamp(34px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; color: var(--t); font-variant-numeric: tabular-nums; }
+    .sl2 { font-size: 12px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--t3); }
+
+    /* ─── S03 AX & AI ────────────────────────────── */
+    .s03-g {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      height: 100%; max-width: var(--max); margin: 0 auto;
+      padding: calc(var(--hh) + 40px) var(--px) 80px;
+    }
+    .orb-w { display: flex; align-items: center; justify-content: center; }
+    .orb2 { position: relative; width: 260px; height: 260px; }
+    .or2 { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); border: 1px solid; }
+    .or2:nth-child(1) { width: 260px; height: 260px; border-color: rgba(24,181,102,0.14); animation: rtt 22s linear infinite; }
+    .or2:nth-child(2) { width: 188px; height: 188px; border-color: rgba(24,181,102,0.22); animation: rtt 15s linear infinite reverse; }
+    .or2:nth-child(3) { width: 120px; height: 120px; border-color: rgba(24,181,102,0.34); animation: rtt 9s linear infinite; }
+    .or2::before { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--a); top: -3px; left: 50%; margin-left: -3px; box-shadow: 0 0 10px var(--a); }
+    .oc2 { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, rgba(24,181,102,0.9), rgba(60,207,136,0.4), transparent 70%); box-shadow: 0 0 40px rgba(24,181,102,0.3), 0 0 80px rgba(24,181,102,0.14); animation: oc2b 3s ease-in-out infinite; }
+    @keyframes rtt { from { transform:translate(-50%,-50%) rotate(0deg); } to { transform:translate(-50%,-50%) rotate(360deg); } }
+    @keyframes oc2b { 0%,100% { box-shadow:0 0 40px rgba(24,181,102,.3),0 0 80px rgba(24,181,102,.14); } 50% { box-shadow:0 0 60px rgba(24,181,102,.5),0 0 120px rgba(24,181,102,.25); } }
+
+    /* ─── S04 WORK ───────────────────────────────── */
+    .s04-in {
+      height: 100%; max-width: var(--max); margin: 0 auto;
+      padding: calc(var(--hh) + 36px) var(--px) 56px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .s04-hd { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .trk { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; flex: 1; -ms-overflow-style: none; scrollbar-width: none; }
+    .trk::-webkit-scrollbar { display: none; }
+    .wc {
+      flex: 0 0 calc(33.33% - 10px); min-width: 260px; scroll-snap-align: start;
+      border-radius: 12px; overflow: hidden;
+      background: var(--bg2); border: 1px solid var(--bd2);
+      box-shadow: 0 2px 12px rgba(13,13,13,0.06);
+      cursor: none; transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .wc:hover { border-color: rgba(24,181,102,0.3); transform: translateY(-4px); box-shadow: 0 8px 28px rgba(24,181,102,0.1); }
+    .wci { aspect-ratio: 16/10; position: relative; overflow: hidden; }
+    .wcb { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .6s var(--ease); }
+    .wc:hover .wcb { transform: scale(1.04); }
+    .wco { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(13,13,13,0.6)); }
+    .wcm { padding: 14px 18px; }
+    .wcc { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--a); margin-bottom: 4px; }
+    .wcn { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--t); }
+
+    /* ─── S05 SERVICES ───────────────────────────── */
+    .s05-g {
+      display: grid; grid-template-columns: 340px 1fr; gap: 80px; align-items: start;
+      height: 100%; max-width: var(--max); margin: 0 auto;
+      padding: calc(var(--hh) + 72px) var(--px) 72px;
+    }
+    .sv-list { list-style: none; }
+    .sv-item { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--bd2); cursor: none; transition: padding-left .25s; }
+    .sv-item:first-child { border-top: 1px solid var(--bd2); }
+    .sv-item:hover { padding-left: 10px; }
+    .sv-item:hover .sv-t { color: var(--a); }
+    .sv-t { font-size: clamp(17px, 1.8vw, 24px); font-weight: 500; letter-spacing: -0.015em; color: var(--t); transition: color .2s; }
+    .sv-n { font-size: 11px; color: var(--t3); font-weight: 500; letter-spacing: 0.06em; flex-shrink: 0; }
+
+    /* ─── S06 PARTNER 1 ──────────────────────────── */
+    .s06-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 85% 50%, rgba(24,181,102,0.08) 0%, transparent 55%); }
+    .s06-wm { position: absolute; right: var(--px); top: 50%; transform: translateY(-50%); font-size: clamp(120px, 16vw, 220px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: rgba(13,13,13,0.04); pointer-events: none; user-select: none; }
+    .s06-in { position: relative; z-index: 1; height: 100%; max-width: var(--max); margin: 0 auto; padding: calc(var(--hh) + 40px) var(--px) 80px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .pt-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t3); margin-bottom: 14px; }
+    .pt-nm { font-size: clamp(40px, 5.5vw, 76px); font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin-bottom: 18px; color: var(--t); }
+    .pt-ds { font-size: 16px; line-height: 1.65; color: var(--t2); max-width: 480px; margin-bottom: 26px; }
+    .pt-lk { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 8px; transition: gap .2s; cursor: none; color: var(--t); }
+    .pt-lk:hover { gap: 14px; color: var(--a); }
+    .pt-lk::after { content: '→'; color: var(--a); }
+
+    /* ─── S07 PARTNER 2 ──────────────────────────── */
+    .s07-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 15% 50%, rgba(24,181,102,0.07) 0%, transparent 55%); }
+    .s07-wm { position: absolute; left: var(--px); top: 50%; transform: translateY(-50%); font-size: clamp(120px, 16vw, 220px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: rgba(13,13,13,0.04); pointer-events: none; user-select: none; }
+    .s07-in { position: relative; z-index: 1; height: 100%; max-width: var(--max); margin: 0 auto; padding: calc(var(--hh) + 40px) var(--px) 80px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; text-align: right; }
+    .s07-in .pt-ds { margin-left: auto; }
+
+    /* ─── S08 NEWS + FOOTER ──────────────────────── */
+    .s08-news { flex: 1; max-width: var(--max); margin: 0 auto; width: 100%; padding: calc(var(--hh) + 28px) var(--px) 24px; }
+    .nws-hd { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+    .ngrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .nc { border-radius: 10px; overflow: hidden; background: var(--bg2); border: 1px solid var(--bd2); box-shadow: 0 2px 10px rgba(13,13,13,0.05); cursor: none; transition: border-color .25s, transform .25s, box-shadow .25s; }
+    .nc:hover { border-color: rgba(24,181,102,0.25); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(24,181,102,0.08); }
+    .nth { aspect-ratio: 16/9; overflow: hidden; position: relative; }
+    .ntb { position: absolute; inset: 0; transition: transform .5s var(--ease); }
+    .nc:hover .ntb { transform: scale(1.05); }
+    .ni { padding: 12px 14px; }
+    .nc-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--a); margin-bottom: 5px; }
+    .nc-t { font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; margin-bottom: 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--t); }
+    .nc-d { font-size: 11px; color: var(--t3); }
+    .ft { max-width: var(--max); margin: 0 auto; width: 100%; padding: 20px var(--px); border-top: 1px solid var(--bd2); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .ft-lg { font-size: 14px; font-weight: 800; letter-spacing: -0.03em; color: var(--t); }
+    .ft-lg em { color: var(--a); font-style: normal; }
+    .ft-lks { display: flex; gap: 20px; }
+    .ft-lks a { font-size: 12px; color: var(--t3); transition: color .2s; cursor: none; }
+    .ft-lks a:hover { color: var(--a); }
+    .ft-cp { font-size: 12px; color: var(--t3); }
+
+    /* ─── SCROLL REVEAL ──────────────────────────── */
+    .sr { opacity: 0; transform: translateY(18px); transition: opacity .75s var(--expo), transform .75s var(--expo); }
+    .sr.v { opacity: 1; transform: none; }
+    .sr[data-d="1"] { transition-delay: .08s; }
+    .sr[data-d="2"] { transition-delay: .18s; }
+    .sr[data-d="3"] { transition-delay: .28s; }
+    .sr[data-d="4"] { transition-delay: .38s; }
+
+    /* ─── KEYFRAMES ──────────────────────────────── */
+    @keyframes fup { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+    @keyframes wup { from { transform:translateY(112%); opacity:0; } to { transform:none; opacity:1; } }
+    @keyframes fin  { from { opacity:0; } to { opacity:1; } }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 1023px) {
+      .s02-g, .s03-g { grid-template-columns: 1fr; gap: 40px; padding-top: calc(var(--hh) + 24px); }
+      .s05-g { grid-template-columns: 1fr; gap: 36px; }
+      .stats { order: -1; }
+      .orb2 { width: 200px; height: 200px; }
+      .or2:nth-child(1) { width: 200px; height: 200px; }
+      .or2:nth-child(2) { width: 148px; height: 148px; }
+      .or2:nth-child(3) { width: 96px; height: 96px; }
+      .ngrid { grid-template-columns: repeat(2,1fr); }
+      .h-orb { display: none; }
+      body { cursor: auto; }
+      #cd, #cr { display: none; }
+      button { cursor: pointer; } a { cursor: pointer; }
+    }
+    @media (max-width: 767px) {
+      :root { --hh: 56px; --px: 20px; }
+      .hd-nav, .hd-lang { display: none; }
+      .h-scl { display: none; }
+      #ind { display: none; }
+      #fcta { width: calc(100% - 32px); flex-direction: column; bottom: 16px; }
+      .fa { text-align: center; }
+      .trk .wc { flex: 0 0 82%; }
+      .s07-in { align-items: flex-start; text-align: left; }
+      .s07-in .pt-ds { margin-left: 0; }
+      .ngrid { grid-template-columns: 1fr 1fr; }
+      .ft { flex-direction: column; align-items: flex-start; }
+      .s06-wm, .s07-wm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      #pre { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="pre">
+  <div class="pre-logo">GROVE<em>SOFT</em></div>
+  <div class="pre-bar"><div class="pre-fill" id="pf"></div></div>
+  <div class="pre-pct" id="pp">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="hd">
+    <a href="#s01" class="hd-logo" data-sec="0">GROVE<em>SOFT</em></a>
+    <nav aria-label="주 메뉴"><ul class="hd-nav">
+      <li><a href="#s03" data-sec="2">AX &amp; AI</a></li>
+      <li><a href="#s04" data-sec="3">Work</a></li>
+      <li><a href="#s05" data-sec="4">Service</a></li>
+      <li><a href="#s08" data-sec="7">News</a></li>
+      <li><a href="#s02" data-sec="1">About</a></li>
+      <li><a href="#s08" data-sec="7">Contact</a></li>
+    </ul></nav>
+    <div class="hd-r">
+      <span class="hd-lang">KOR ▾</span>
+      <a href="#s08" class="hd-cta" data-sec="7">프로젝트 문의 →</a>
+    </div>
+  </div>
+</header>
+
+<!-- SLIDE INDICATOR -->
+<div id="ind" aria-label="섹션 내비게이션" role="navigation">
+  <button class="ib" id="ip" aria-label="이전">↑</button>
+  <div class="in-num"><b id="ic">01</b>/ 08</div>
+  <div class="in-bar"></div>
+  <button class="ib" id="inn" aria-label="다음">↓</button>
+</div>
+
+<!-- FLOATING CTA -->
+<div id="fcta">
+  <a href="/brochure.pdf" class="fa fa-s" download>회사소개서 다운로드</a>
+  <a href="#s08" class="fa fa-p" data-sec="7">프로젝트 문의 →</a>
+</div>
+
+<div id="snap">
+
+  <!-- ── S01 HERO ── -->
+  <section class="s" id="s01" aria-label="히어로">
+    <!--
+      ★ 동영상 파일 경로 안내 ★
+      mp4/webm 파일을 hp_renewal/video/ 폴더에 넣고 아래 경로를 수정하세요.
+      ELUO CNC (eluocnc.com) 스타일: 짙은 다크 톤 + AI/기술 키워드 영상 권장.
+      참고: hero.mp4 없으면 CSS 그라디언트 폴백이 자동 표시됩니다.
+    -->
+    <video class="h-vid" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="video/hero.mp4" type="video/mp4">
+      <source src="video/hero.webm" type="video/webm">
+    </video>
+    <div class="h-vid-fallback" aria-hidden="true"></div>
+    <canvas id="hcanvas" aria-hidden="true"></canvas>
+    <div id="hptr" aria-hidden="true"></div>
+
+    <!-- AI ORB -->
+    <div class="h-orb" id="horb" aria-hidden="true">
+      <div class="h-orb-r h-orb-r3"></div>
+      <div class="h-orb-r h-orb-r2"></div>
+      <div class="h-orb-r h-orb-r1"></div>
+      <div class="h-orb-core"></div>
+    </div>
+
+    <div class="h-in">
+      <p class="h-eye" id="he">AI · Web · Platform · Consulting</p>
+      <h1 class="h-h1" id="hh" aria-label="Hybrid Digital Solution.">
+        <span class="wr" id="w0"><span>Hybrid</span></span>
+        <span class="wr" id="w1"><span>Digital</span></span>
+        <span class="wr" id="w2"><span>Solution.</span></span>
+      </h1>
+      <div class="h-ft" id="hf">
+        <p class="h-sub">AI와 데이터 인텔리전스를 통해 비즈니스를 혁신하는<br>토탈 IT 솔루션 컨설턴시</p>
+        <div class="h-scl" aria-hidden="true">
+          <div class="scl-line"></div>
+          <span class="scl-lbl">Scroll</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S02 ABOUT / STATS ── -->
+  <section class="s" id="s02" aria-labelledby="s02t">
+    <div class="s02-g">
+      <div>
+        <p class="eye sr">About Us</p>
+        <h2 class="sttl sr" id="s02t" data-d="1">AI와 Data Intelligence로<br>디지털 비즈니스를 혁신합니다</h2>
+        <p class="sbdy sr" data-d="2">우리는 AI 기반 전략과 첨단 디지털 솔루션으로 브랜드의 잠재력을 발견하고 가치를 창출합니다. 기획부터 구축, 운영까지 전 과정을 함께합니다.</p>
+        <a href="#" class="sl sr" data-d="3">회사소개 보기</a>
+      </div>
+      <div class="stats sr" data-d="2" id="stats">
+        <div class="stat"><div class="sn" data-t="2012" data-type="year">2012</div><div class="sl2">Founded</div></div>
+        <div class="stat"><div class="sn" data-t="85" data-s="+">0</div><div class="sl2">Team Members</div></div>
+        <div class="stat"><div class="sn" data-t="320" data-s="+">0</div><div class="sl2">Global Clients</div></div>
+        <div class="stat"><div class="sn" data-t="1900" data-s="+">0</div><div class="sl2">Projects</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S03 AX & AI ── -->
+  <section class="s" id="s03" aria-labelledby="s03t">
+    <div class="s03-g">
+      <div>
+        <p class="eye sr">AX &amp; AI Solution</p>
+        <h2 class="sttl sr" id="s03t" data-d="1">AI가 바꾸는<br>비즈니스의 새로운 표준</h2>
+        <p class="sbdy sr" data-d="2">고객사 맞춤 AI 도입 전략으로 비즈니스 프로세스 전체를 혁신합니다. 전략 수립부터 모델 개발, 운영까지 엔드-투-엔드 AX 서비스를 제공합니다.</p>
+        <a href="#" class="sl sr" data-d="3">AX&amp;AI 솔루션 보기</a>
+      </div>
+      <div class="orb-w sr" data-d="2" aria-hidden="true">
+        <div class="orb2">
+          <div class="or2"></div>
+          <div class="or2"></div>
+          <div class="or2"></div>
+          <div class="oc2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S04 WORK ── -->
+  <section class="s" id="s04" aria-labelledby="s04t">
+    <div class="s04-in">
+      <div class="s04-hd">
+        <div>
+          <p class="eye sr">Portfolio</p>
+          <h2 class="sttl sr" id="s04t" data-d="1" style="margin-bottom:0">우리의 솔루션이<br>만든 경험들</h2>
+        </div>
+        <a href="#" class="sl sr">전체 프로젝트 보기</a>
+      </div>
+      <div class="trk" role="list">
+        <article class="wc sr" data-d="1" role="listitem"><div class="wci"><div class="wcb" style="background:linear-gradient(135deg,#1a1a2e,#0d1117);"></div><div class="wco"></div></div><div class="wcm"><p class="wcc">Website</p><h3 class="wcn">TONEWORK</h3></div></article>
+        <article class="wc sr" data-d="2" role="listitem"><div class="wci"><div class="wcb" style="background:linear-gradient(135deg,#0f2040,#1a1040);"></div><div class="wco"></div></div><div class="wcm"><p class="wcc">Website</p><h3 class="wcn">KRAFTON</h3></div></article>
+        <article class="wc sr" data-d="3" role="listitem"><div class="wci"><div class="wcb" style="background:linear-gradient(135deg,#1b262c,#0f4c75);"></div><div class="wco"></div></div><div class="wcm"><p class="wcc">Website</p><h3 class="wcn">Taejae University</h3></div></article>
+        <article class="wc sr" data-d="1" role="listitem"><div class="wci"><div class="wcb" style="background:linear-gradient(135deg,#2a1a10,#5c3010);"></div><div class="wco"></div></div><div class="wcm"><p class="wcc">e-Commerce</p><h3 class="wcn">Titleist Korea</h3></div></article>
+        <article class="wc sr" data-d="2" role="listitem"><div class="wci"><div class="wcb" style="background:linear-gradient(135deg,#0a0a14,#1a1a3e);"></div><div class="wco"></div></div><div class="wcm"><p class="wcc">Website</p><h3 class="wcn">HYBE Corp.</h3></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── S05 SERVICES ── -->
+  <section class="s" id="s05" aria-labelledby="s05t">
+    <div class="s05-g">
+      <div>
+        <p class="eye sr">Services</p>
+        <h2 class="sttl sr" id="s05t" data-d="1">구축부터<br>운영까지</h2>
+        <p class="sbdy sr" data-d="2">복잡한 디지털 전환, 처음부터 끝까지 책임지는 토탈 솔루션</p>
+      </div>
+      <ul class="sv-list" role="list">
+        <li class="sv-item sr" data-d="1"><span class="sv-t">Web &amp; Mobile Platform</span><span class="sv-n">01</span></li>
+        <li class="sv-item sr" data-d="2"><span class="sv-t">E-Commerce Platform</span><span class="sv-n">02</span></li>
+        <li class="sv-item sr" data-d="3"><span class="sv-t">AX &amp; AI Solution</span><span class="sv-n">03</span></li>
+        <li class="sv-item sr" data-d="4"><span class="sv-t">Java Framework</span><span class="sv-n">04</span></li>
+        <li class="sv-item sr" data-d="4"><span class="sv-t">System Management &amp; QA</span><span class="sv-n">05</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── S06 GROVI ── -->
+  <section class="s" id="s06" aria-label="GROVI 방법론">
+    <div class="s06-bg" aria-hidden="true"></div>
+    <div class="s06-wm" aria-hidden="true">GROVI</div>
+    <div class="s06-in">
+      <p class="pt-lbl sr">AI Methodology</p>
+      <h2 class="pt-nm sr" data-d="1">GROVI</h2>
+      <p class="pt-ds sr" data-d="2">그로브가 독자적으로 설계한 AI 기반 디지털 전환 방법론.<br>기획·구축·운영·최적화의 전 과정을 체계적으로 정의합니다.</p>
+      <a href="#" class="pt-lk sr" data-d="3">방법론 알아보기</a>
+    </div>
+  </section>
+
+  <!-- ── S07 SUBSIDIARY ── -->
+  <section class="s" id="s07" aria-label="자회사 소개">
+    <div class="s07-bg" aria-hidden="true"></div>
+    <div class="s07-wm" aria-hidden="true">KMC</div>
+    <div class="s07-in">
+      <p class="pt-lbl sr">Subsidiary</p>
+      <h2 class="pt-nm sr" data-d="1">키스톤<br>마케팅컴퍼니</h2>
+      <p class="pt-ds sr" data-d="2">디지털 마케팅과 브랜드 전략을 전문으로 하는 그로브소프트 자회사.<br>기술과 마케팅의 융합으로 비즈니스 성장을 가속합니다.</p>
+      <a href="#" class="pt-lk sr" data-d="3">바로가기</a>
+    </div>
+  </section>
+
+  <!-- ── S08 NEWS + FOOTER ── -->
+  <section class="s" id="s08" aria-label="뉴스 및 연락처">
+    <div class="s08-news">
+      <div class="nws-hd">
+        <div><p class="eye sr">News</p><h2 class="sttl sr" data-d="1" style="margin-bottom:0">그로브의 소식</h2></div>
+        <a href="#" class="sl sr">전체 보기</a>
+      </div>
+      <div class="ngrid" role="list">
+        <article class="nc sr" data-d="1" role="listitem"><div class="nth"><div class="ntb" style="background:linear-gradient(135deg,#c8f5e0,#e0f7ee);"></div></div><div class="ni"><p class="nc-cat">공지사항</p><h3 class="nc-t">그로브소프트 2025 AI 전략 발표 — 차세대 AX 솔루션 라인업 공개</h3><p class="nc-d">2025.04.28</p></div></article>
+        <article class="nc sr" data-d="2" role="listitem"><div class="nth"><div class="ntb" style="background:linear-gradient(135deg,#d1e8ff,#e8f4fd);"></div></div><div class="ni"><p class="nc-cat">프로젝트</p><h3 class="nc-t">KRAFTON 글로벌 공식 웹사이트 리뉴얼 성공적 런칭</h3><p class="nc-d">2025.03.15</p></div></article>
+        <article class="nc sr" data-d="3" role="listitem"><div class="nth"><div class="ntb" style="background:linear-gradient(135deg,#d4f5e2,#ebf9f1);"></div></div><div class="ni"><p class="nc-cat">수상</p><h3 class="nc-t">태재대학교 웹사이트, 2025 Korea Web Award 우수상 수상</h3><p class="nc-d">2025.02.20</p></div></article>
+        <article class="nc sr" data-d="4" role="listitem"><div class="nth"><div class="ntb" style="background:linear-gradient(135deg,#fff3cd,#fef9e7);"></div></div><div class="ni"><p class="nc-cat">채용</p><h3 class="nc-t">2025년 상반기 채용 — 프론트엔드·백엔드 개발자 모집</h3><p class="nc-d">2025.01.08</p></div></article>
+      </div>
+    </div>
+    <footer class="ft" id="contact" aria-label="사이트 정보">
+      <div class="ft-lg">GROVE<em>SOFT</em></div>
+      <div class="ft-lks">
+        <a href="tel:023482-2630">02-3482-2630</a>
+        <a href="mailto:request@grovesoft.net">request@grovesoft.net</a>
+        <a href="#">서울 용산구 청파로 46, 12층</a>
+      </div>
+      <p class="ft-cp">© 2025 grovesoft Co., Ltd.</p>
+    </footer>
+  </section>
+
+</div><!-- /snap -->
+
+<script>
+  /* ── prefers-reduced-motion ── */
+  const noAnim = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── PRELOADER ── */
+  const preEl = document.getElementById('pre');
+  const pfEl  = document.getElementById('pf');
+  const ppEl  = document.getElementById('pp');
+
+  if (noAnim) {
+    preEl.style.display = 'none';
+    initHero();
+  } else {
+    let p = 0;
+    const tick = setInterval(() => {
+      p += Math.random() * 14 + 4;
+      if (p >= 100) {
+        p = 100; clearInterval(tick);
+        pfEl.style.width = '100%'; ppEl.textContent = '100%';
+        setTimeout(() => {
+          preEl.classList.add('done');
+          setTimeout(initHero, 500);
+        }, 180);
+      } else {
+        pfEl.style.width = p + '%';
+        ppEl.textContent = Math.round(p) + '%';
+      }
+    }, 55);
+  }
+
+  function initHero() {
+    document.getElementById('he').classList.add('in');
+    ['w0','w1','w2'].forEach((id, i) => {
+      setTimeout(() => document.getElementById(id).classList.add('in'), 160 + i * 130);
+    });
+    setTimeout(() => {
+      document.getElementById('hf').classList.add('in');
+      document.getElementById('horb').classList.add('in');
+    }, 160 + 3 * 130);
+  }
+
+  /* ── CURSOR ── */
+  const cdEl = document.getElementById('cd');
+  const crEl = document.getElementById('cr');
+  let mx = -200, my = -200, rx = -200, ry = -200;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cdEl.style.left = mx + 'px';
+    cdEl.style.top  = my + 'px';
+  });
+  (function lagRing() {
+    rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+    crEl.style.left = rx + 'px'; crEl.style.top = ry + 'px';
+    requestAnimationFrame(lagRing);
+  })();
+  document.querySelectorAll('a, button, [role="button"], .wc, .nc, .sv-item').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('chv'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('chv'));
+  });
+
+  /* ── HERO CANVAS PARTICLES ── */
+  const canvas = document.getElementById('hcanvas');
+  const ctx = canvas.getContext('2d');
+  const COUNT = 65;
+  let pts = [];
+
+  function canvasResize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  canvasResize();
+  window.addEventListener('resize', canvasResize);
+
+  class Pt {
+    constructor() { this.reset(); }
+    reset() {
+      this.x  = Math.random() * canvas.width;
+      this.y  = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.55;
+      this.vy = (Math.random() - 0.5) * 0.55;
+      this.r  = Math.random() * 1.4 + 0.4;
+      this.a  = Math.random() * 0.5 + 0.1;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0 || this.x > canvas.width)  this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(24,181,102,${this.a})`;
+      ctx.fill();
+    }
+  }
+  for (let i = 0; i < COUNT; i++) pts.push(new Pt());
+
+  function drawLines() {
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < 130) {
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle = `rgba(24,181,102,${(1 - d/130) * 0.13})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+  (function anim() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pts.forEach(p => { p.update(); p.draw(); });
+    drawLines();
+    requestAnimationFrame(anim);
+  })();
+
+  /* ── HERO POINTER GLOW ── */
+  const s01 = document.getElementById('s01');
+  const hptr = document.getElementById('hptr');
+  s01.addEventListener('mousemove', e => {
+    hptr.style.left = e.clientX + 'px';
+    hptr.style.top  = e.clientY + 'px';
+  });
+
+  /* ── SNAP + INDICATOR ── */
+  const snap  = document.getElementById('snap');
+  const secs  = [...document.querySelectorAll('.s')];
+  const TOTAL = secs.length;
+  let cur = 0;
+  const icEl  = document.getElementById('ic');
+  const ipEl  = document.getElementById('ip');
+  const innEl = document.getElementById('inn');
+
+  function setInd(i) { cur = i; icEl.textContent = String(i+1).padStart(2,'0'); }
+
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        const i = secs.indexOf(e.target);
+        setInd(i);
+        if (i === 1) runCounters();
+        revealSec(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  secs.forEach(s => secObs.observe(s));
+
+  function goTo(i) {
+    if (i < 0 || i >= TOTAL) return;
+    secs[i].scrollIntoView({ behavior: 'smooth' });
+  }
+  ipEl.addEventListener('click',  () => goTo(cur - 1));
+  innEl.addEventListener('click', () => goTo(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(cur + 1); }
+    if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); goTo(cur - 1); }
+  });
+
+  /* ── HEADER + FLOATING CTA ── */
+  const hdr  = document.getElementById('hdr');
+  const fcta = document.getElementById('fcta');
+  snap.addEventListener('scroll', () => {
+    hdr.classList.toggle('on', snap.scrollTop > 20);
+    fcta.classList.toggle('on', snap.scrollTop > secs[0].offsetHeight * 0.65);
+  });
+
+  /* ── NAV DATA-SEC ── */
+  document.querySelectorAll('[data-sec]').forEach(el => {
+    el.addEventListener('click', e => { e.preventDefault(); goTo(parseInt(el.dataset.sec)); });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const srObs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); srObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.sr').forEach(el => srObs.observe(el));
+
+  function revealSec(sec) { sec.querySelectorAll('.sr').forEach(el => { if (!el.classList.contains('v')) el.classList.add('v'); }); }
+
+  /* ── STATS COUNTER ── */
+  let counted = false;
+  function runCounters() {
+    if (counted) return; counted = true;
+    document.querySelectorAll('.sn[data-t]').forEach(el => {
+      if (el.dataset.type === 'year') return;
+      const target = parseInt(el.dataset.t);
+      const suffix = el.dataset.s || '';
+      const dur = 1400, t0 = performance.now();
+      (function upd(now) {
+        const prog = Math.min((now - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.round(target * ease).toLocaleString() + suffix;
+        if (prog < 1) requestAnimationFrame(upd);
+      })(t0);
+    });
+  }
+</script>
+</body>
+</html>
